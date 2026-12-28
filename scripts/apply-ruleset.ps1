@@ -15,10 +15,15 @@ param(
     [ValidatePattern('^[^/\s]+/[^/\s]+$')]
     [string]$Repo,
 
-    [string]$RulesetFile = (Join-Path $PSScriptRoot '..\.github\rulesets\protect-main.json')
+    [string]$RulesetFile
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Windows PowerShell can leave $PSScriptRoot empty while prompting for -Repo.
+if (-not $PSBoundParameters.ContainsKey('RulesetFile')) {
+    $RulesetFile = Join-Path $PSScriptRoot '..\.github\rulesets\protect-main.json'
+}
 
 $name = (Get-Content -Raw $RulesetFile | ConvertFrom-Json).name
 
