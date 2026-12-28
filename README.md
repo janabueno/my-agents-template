@@ -1,4 +1,4 @@
-# my-agents
+# my-agents-template
 
 A template repository for learning projects (mobile apps and small cloud services on AWS, Azure and Google Cloud), with AI agent guidance built in.
 
